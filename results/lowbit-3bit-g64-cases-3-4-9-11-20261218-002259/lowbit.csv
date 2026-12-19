@@ -1,0 +1,5 @@
+bits,group_size,case,squad_id,context,evidence_fraction,prompt_sha256,gold,answer,exact,contains,f1,answer_words,q4_0_answer,q4_0_exact,q4_0_contains,kv_mib,peak_mib,prefill_seconds
+3,64,3,57286d4f2ca10214002da328,32768,0.1,69c5d9162449f217b5270f08a917112026f3ebc9a726a1ec75e39eb25af0df07,"[""northern China"", ""northern China"", ""northern China""]",In northern China.,False,True,0.8,3,Northern China,True,True,800.8,4563,29.4
+3,64,4,57277585708984140094de2d,32768,0.5,3b48e28142fe9b77494b988f56865a77f2cdb5d0848849c6bd2e5249b32aaf49,"[""NBC"", ""NBC"", ""NBC""]",NBC.,True,True,1.0,1,NBC,True,True,800.6,4562,129.4
+3,64,9,572924b53f37b3190047806a,32768,0.1,14c473ca8282099d6291a00773aa7d71ad8dff18adbf408766ee8cfc5ad41dbf,"[""7,000 doctors"", ""7,000"", ""7,000""]","7,000",True,True,1.0,2,"7,000",True,True,800.7,4563,160.8
+3,64,11,57287d4a2ca10214002da3e8,32768,0.9,560f25e4ef8248d2c93ccdd738d153e4709ff1d716f4cddc78b42c34b42ce13b,"[""civil, military, and censorial offices"", ""civil, military, and censorial"", ""civil, military, and censorial offices""]","civil, military, and censorial",True,True,1.0,4,"Civil, Military, and Censorial",True,True,801.2,4563,132.2

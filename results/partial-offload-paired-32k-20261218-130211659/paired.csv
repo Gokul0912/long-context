@@ -1,0 +1,4 @@
+"case","prompt_sha256","full_answer","split_answer","full_contains","split_contains","full_exact","split_exact","full_prefill_seconds","split_prefill_seconds","full_decode_tokens","split_decode_tokens","full_decode_tok_s","split_decode_tok_s"
+"1","e44cd2b062a22685907473365b2924d3bd9a2f545f307c1764f10ab72c3a2e9d","Russia","Russia","True","True","True","True","24.48","31.03","2","2","12.65","9.13"
+"2","09e7b4453da11e6a5a19b75df6927dc827110399e9a94c8bdc23beaa17193875","Taoism","Taoism","True","True","True","True","24.55","29.29","4","4","33.32","12.46"
+"3","69c5d9162449f217b5270f08a917112026f3ebc9a726a1ec75e39eb25af0df07","Northern China","Northern China","True","True","True","True","24.79","24.44","3","3","31.71","12.41"

@@ -1,0 +1,2 @@
+"phase","context_tokens","kv","tokens_per_second","stddev_tokens_per_second","cuda_kv_buffer_mib","mean_decode_block_ms_per_token"
+"decode","32768","q4_0","48.22","0.00","1015.88","20.736"

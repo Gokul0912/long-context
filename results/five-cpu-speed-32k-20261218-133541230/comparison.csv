@@ -1,0 +1,4 @@
+"placement","tokens_per_second","mean_ms_per_token","cuda_kv_mib"
+"Full GPU","48.22","20.736","1015.88"
+"Five CPU","16.22","61.64","834.47"
+"Seven CPU","12.58","79.49","761.91"

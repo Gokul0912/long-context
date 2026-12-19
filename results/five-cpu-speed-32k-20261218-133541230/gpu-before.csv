@@ -1,0 +1,2 @@
+timestamp, name, driver_version, memory.total [MiB], memory.used [MiB], temperature.gpu, power.draw [W]
+2026/12/18 13:35:42.242, NVIDIA GeForce RTX 4050 Laptop GPU, 621.47, 6141 MiB, 1160 MiB, 46.27, 3.23 W

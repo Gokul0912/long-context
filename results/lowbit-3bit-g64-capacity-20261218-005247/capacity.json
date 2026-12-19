@@ -1,0 +1,22 @@
+{
+  "context": 112640,
+  "bits": 3,
+  "group_size": 64,
+  "prompt_tokens": 112606,
+  "prompt_sha256": "ab592beb6d7f6703a1a06cf078935bf35bc4e689f20f277b303aad8941f59c27",
+  "shared_limit_mib": 270.0,
+  "reserve_mib": 256,
+  "process_telemetry": "DXGI local and non-local usage",
+  "timeout_minutes": 30,
+  "phase": "prefill",
+  "baseline_mib": 364,
+  "device_total_mib": 6141,
+  "torch_peak_allocated_mib": 5415.06,
+  "status": "fail",
+  "reason": "CUDA out of memory. Tried to allocate 330.00 MiB. GPU 0 has a total capacity of 6.00 GiB of which 0 bytes is free. 5.52 GiB allowed; Of the allocated memory 5.29 GiB is allocated by PyTorch, and 194.94 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)",
+  "peak_device_mib": 5500,
+  "peak_process_dedicated_mib": 5690,
+  "peak_process_shared_mib": 78,
+  "process_samples": 3,
+  "device_samples": 7
+}

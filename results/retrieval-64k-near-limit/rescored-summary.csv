@@ -1,0 +1,10 @@
+kv,context,position,questions,original_correct,exact,contains,mean_f1
+f16,65536,end,1,1,1,1,1.0
+f16,65536,middle,1,0,0,0,0.5
+f16,65536,start,1,0,0,0,0.462
+q8_0,65536,end,1,1,1,1,1.0
+q8_0,65536,middle,1,0,0,0,0.5
+q8_0,65536,start,1,0,0,0,0.462
+q8_0,118528,end,1,1,1,1,1.0
+q8_0,118528,middle,1,0,0,0,0.0
+q8_0,118528,start,1,0,0,0,0.462

@@ -1,0 +1,21 @@
+{
+  "context": 112640,
+  "bits": 3,
+  "group_size": 64,
+  "prompt_tokens": 112606,
+  "prompt_sha256": "ab592beb6d7f6703a1a06cf078935bf35bc4e689f20f277b303aad8941f59c27",
+  "shared_limit_mib": 270.0,
+  "reserve_mib": 256,
+  "process_telemetry": "DXGI local and non-local usage",
+  "timeout_minutes": 30,
+  "phase": "setup",
+  "baseline_mib": 374,
+  "device_total_mib": 6141,
+  "status": "fail",
+  "reason": "[Errno 2] No such file or directory: 'C:\\\\AI_Research\\\\long-context\\\\results\\\\lowbit-3bit-g64-capacity-20261218-004931\\\\process-vram.csv'",
+  "peak_device_mib": 3611,
+  "peak_process_dedicated_mib": null,
+  "peak_process_shared_mib": null,
+  "process_samples": 0,
+  "device_samples": 1
+}

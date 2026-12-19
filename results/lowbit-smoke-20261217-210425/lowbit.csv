@@ -1,0 +1,3 @@
+bits,case,squad_id,context,evidence_fraction,prompt_sha256,gold,answer,exact,contains,f1,answer_words,q4_0_answer,q4_0_exact,q4_0_contains,kv_mib,peak_mib,prefill_seconds
+2,0,56e11044e3433e1400422b78,32768,0.1,098d4356f5078f268555e7991d5445695c6423b98850a0b20581c9dbb186ddaa,"[""his papers"", ""his papers"", ""his papers""]",Nothing.,False,False,0.0,1,Nothing.,False,False,689.3,4453,26.0
+3,0,56e11044e3433e1400422b78,32768,0.1,098d4356f5078f268555e7991d5445695c6423b98850a0b20581c9dbb186ddaa,"[""his papers"", ""his papers"", ""his papers""]",Nothing.,False,False,0.0,1,Nothing.,False,False,912.0,4678,52.6

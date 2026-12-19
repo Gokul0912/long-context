@@ -1,0 +1,2 @@
+bits,group_size,case,squad_id,context,evidence_fraction,prompt_sha256,gold,answer,exact,contains,f1,answer_words,q4_0_answer,q4_0_exact,q4_0_contains,kv_mib,peak_mib,prefill_seconds
+3,64,3,57286d4f2ca10214002da328,32768,0.1,69c5d9162449f217b5270f08a917112026f3ebc9a726a1ec75e39eb25af0df07,"[""northern China"", ""northern China"", ""northern China""]",In northern China.,False,True,0.8,3,Northern China,True,True,800.8,4562,34.0

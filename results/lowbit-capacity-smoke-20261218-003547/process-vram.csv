@@ -1,0 +1,7 @@
+Get-Counter : Internal performance counter API call failed. Error: c0000bb8.
+At line:3 char:1
++ Get-Counter '\GPU Process Memory(*)\Dedicated Usage','\GPU Process Me ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidResult: (:) [Get-Counter], Exception
+    + FullyQualifiedErrorId : CounterApiError,Microsoft.PowerShell.Commands.GetCounterCommand
+ 

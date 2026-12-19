@@ -1,0 +1,42 @@
+[
+  {
+    "case": 3,
+    "article": "Apollo_program",
+    "squad_id": "5725df1838643c19005ace15"
+  },
+  {
+    "case": 7,
+    "article": "Huguenot",
+    "squad_id": "57107932a58dae1900cd69cd"
+  },
+  {
+    "case": 0,
+    "article": "Islamism",
+    "squad_id": "57302ad804bcaa1900d772b1"
+  },
+  {
+    "case": 1,
+    "article": "Oxygen",
+    "squad_id": "571c8eb9dd7acb1400e4c0f9"
+  },
+  {
+    "case": 2,
+    "article": "Packet_switching",
+    "squad_id": "572629c6271a42140099d6a4"
+  },
+  {
+    "case": 4,
+    "article": "Computational_complexity_theory",
+    "squad_id": "56e1a38de3433e1400423060"
+  },
+  {
+    "case": 5,
+    "article": "Prime_number",
+    "squad_id": "57297547af94a219006aa45b"
+  },
+  {
+    "case": 6,
+    "article": "Geology",
+    "squad_id": "57267b3c5951b619008f7425"
+  }
+]

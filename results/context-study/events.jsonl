@@ -1,0 +1,4 @@
+{"phase": "startup", "kv": "f16", "context": 131072, "status": "fail", "reason": "full CUDA layer offload was not confirmed", "peak_device_mib": 5762, "vram_samples": 36}
+{"phase": "startup", "kv": "f16", "context": 65536, "status": "fail", "reason": "full CUDA layer offload was not confirmed", "peak_device_mib": 5703, "vram_samples": 15}
+{"phase": "startup", "kv": "f16", "context": 32768, "status": "fail", "reason": "full CUDA layer offload was not confirmed", "peak_device_mib": 4647, "vram_samples": 15}
+{"phase": "startup", "kv": "f16", "context": 16384, "status": "fail", "reason": "full CUDA layer offload was not confirmed", "peak_device_mib": 4115, "vram_samples": 14}

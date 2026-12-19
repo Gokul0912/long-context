@@ -1,0 +1,11 @@
+ggml_cuda_init: found 1 CUDA devices (Total VRAM: 6140 MiB):
+  Device 0: NVIDIA GeForce RTX 4050 Laptop GPU, compute capability 8.9, VMM: yes, VRAM: 6140 MiB
+load_backend: loaded CUDA backend from C:\Users\HP\.unsloth\llama.cpp\build\bin\Release\ggml-cuda.dll
+load_backend: loaded RPC backend from C:\Users\HP\.unsloth\llama.cpp\build\bin\Release\ggml-rpc.dll
+load_backend: loaded CPU backend from C:\Users\HP\.unsloth\llama.cpp\build\bin\Release\ggml-cpu-cascadelake.dll
+load_backend: loaded CUDA backend from C:\Users\HP\.unsloth\llama.cpp\build\bin\Release\ggml-cuda.dll
+load_backend: loaded RPC backend from C:\Users\HP\.unsloth\llama.cpp\build\bin\Release\ggml-rpc.dll
+load_backend: loaded CPU backend from C:\Users\HP\.unsloth\llama.cpp\build\bin\Release\ggml-cpu-cascadelake.dll
+Available devices:
+  CUDA0: NVIDIA GeForce RTX 4050 Laptop GPU (6140 MiB, 5080 MiB free)
+

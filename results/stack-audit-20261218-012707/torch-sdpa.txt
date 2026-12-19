@@ -1,0 +1,15 @@
+C:\AI_Research\kvpress-env\Lib\site-packages\torch\profiler\profiler.py:224: UserWarning: Warning: Profiler clears events at the end of each cycle.Only events from the current cycle will be reported.To keep events across cycles, set acc_events=True.
+  _warn_once(
+python 3.13.18 torch 2.11.0+cu128 CUDA 12.8
+transformers 5.2.0
+bitsandbytes 0.51.0
+flash-attn not installed
+flashinfer-python not installed
+triton not installed
+triton-windows not installed
+GPU NVIDIA GeForce RTX 4050 Laptop GPU (8, 9)
+forced flash equal heads unavailable: No available kernel. Aborting execution.
+forced efficient equal heads [1, 24, 128, 128] aten::scaled_dot_product_attention, aten::_scaled_dot_product_efficient_attention
+default native GQA [1, 24, 128, 128] aten::scaled_dot_product_attention, aten::_scaled_dot_product_attention_math
+default expanded heads [1, 24, 128, 128] aten::scaled_dot_product_attention, aten::_scaled_dot_product_efficient_attention
+default expanded heads with suffix mask [1, 24, 4, 128] aten::scaled_dot_product_attention, aten::_scaled_dot_product_efficient_attention

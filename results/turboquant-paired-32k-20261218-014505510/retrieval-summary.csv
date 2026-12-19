@@ -1,0 +1,7 @@
+kv,context,position,questions,exact,contains,mean_f1,same_answer_as_f16,median_prefill_seconds
+q4_0,32768,start,1,0,1,0.8,,24.59
+q4_0,32768,end,1,1,1,1.0,,24.4
+q4_0,32768,all,2,1,2,0.9,,24.59
+turbo3,32768,start,1,0,1,0.571,,25.38
+turbo3,32768,end,1,0,0,0.0,,25.37
+turbo3,32768,all,2,0,1,0.286,,25.38

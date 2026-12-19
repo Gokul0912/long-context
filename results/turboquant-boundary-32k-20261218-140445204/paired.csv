@@ -1,0 +1,5 @@
+"case","prompt_sha256","q4_0_answer","mixed_answer","q4_0_contains","mixed_contains","q4_0_exact","mixed_exact"
+"4","3b48e28142fe9b77494b988f56865a77f2cdb5d0848849c6bd2e5249b32aaf49","NBC","NBC","True","True","True","True"
+"8","2f7479527e5faa21d6e37322ac78f4539c209079624d7106c82cee5fa5ca973d","self","self-antigens","True","True","True","False"
+"9","14c473ca8282099d6291a00773aa7d71ad8dff18adbf408766ee8cfc5ad41dbf","8,600","65,000","False","False","False","False"
+"11","560f25e4ef8248d2c93ccdd738d153e4709ff1d716f4cddc78b42c34b42ce13b","civil, military, and censorial","The three parts of Kublai's government were the Central Secretariat, the Privy Council, and the Censorate.","True","False","True","False"

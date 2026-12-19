@@ -1,0 +1,5 @@
+kv,context,position,questions,exact,contains,mean_f1,same_answer_as_f16,median_prefill_seconds
+q4_0,32768,start,1,0,0,0.0,,24.69
+q4_0,32768,middle,1,1,1,1.0,,24.38
+q4_0,32768,end,2,2,2,1.0,,24.73
+q4_0,32768,all,4,3,3,0.75,,24.69

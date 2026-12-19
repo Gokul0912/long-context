@@ -1,0 +1,4 @@
+kv,context,position,questions,original_correct,exact,contains,mean_f1
+f16,2048,end,6,4,4,4,0.75
+f16,2048,middle,6,4,4,4,0.75
+f16,2048,start,6,5,5,5,0.917

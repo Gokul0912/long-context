@@ -1,0 +1,3 @@
+"kv","validated_context","next_configuration_rejected","next_rejection_reason","prompt_tokens","decode_tokens","peak_device_mib","peak_process_dedicated_mib","peak_process_shared_mib","kv_buffer_mib","compute_buffer_mib","prompt_seconds"
+"f16","73728","77824","process exceeded WDDM shared memory allowance","73694","32","5723","5246","190","2304","176.02","73.61"
+"q8_0","118784","122880","process exceeded WDDM shared memory allowance","118750","32","5829","5388","234","1972","644.02","145.25"

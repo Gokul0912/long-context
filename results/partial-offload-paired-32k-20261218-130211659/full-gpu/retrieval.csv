@@ -1,0 +1,4 @@
+kv,context,case,squad_id,question,evidence_fraction,gold,answer,exact,contains,f1,answer_words,gold_in_distractors,prompt_sha256,prefill_seconds
+q4_0,32768,1,57265642f1498d1400e8dc69,The black plague ravaged Europe for three years followed by what country?,0.5,"[""Russia"", ""Russia"", ""Russia""]",Russia,True,True,1.0,1,True,e44cd2b062a22685907473365b2924d3bd9a2f545f307c1764f10ab72c3a2e9d,24.479361
+q4_0,32768,2,572879574b864d1900164a16,"What religion did the Yuan discourage, to support Buddhism?",0.9,"[""Taoism"", ""Taoism"", ""Taoism""]",Taoism,True,True,1.0,1,False,09e7b4453da11e6a5a19b75df6927dc827110399e9a94c8bdc23beaa17193875,24.550963
+q4_0,32768,3,57286d4f2ca10214002da328,Where did Kublai build his administration's strength?,0.1,"[""northern China"", ""northern China"", ""northern China""]",Northern China,True,True,1.0,2,False,69c5d9162449f217b5270f08a917112026f3ebc9a726a1ec75e39eb25af0df07,24.791665000000002

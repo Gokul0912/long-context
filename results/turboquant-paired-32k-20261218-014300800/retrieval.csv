@@ -1,0 +1,3 @@
+kv,context,case,squad_id,question,evidence_fraction,gold,answer,exact,contains,f1,answer_words,gold_in_distractors,prompt_sha256,prefill_seconds
+q4_0,32768,1,57265642f1498d1400e8dc69,The black plague ravaged Europe for three years followed by what country?,0.5,"[""Russia"", ""Russia"", ""Russia""]",Russia,True,True,1.0,1,True,e44cd2b062a22685907473365b2924d3bd9a2f545f307c1764f10ab72c3a2e9d,27.476669
+turbo3,32768,1,57265642f1498d1400e8dc69,The black plague ravaged Europe for three years followed by what country?,0.5,"[""Russia"", ""Russia"", ""Russia""]",France,False,False,0.0,1,True,e44cd2b062a22685907473365b2924d3bd9a2f545f307c1764f10ab72c3a2e9d,27.559925

@@ -1,0 +1,3 @@
+bits,group_size,case,squad_id,context,evidence_fraction,prompt_sha256,gold,answer,exact,contains,f1,answer_words,q4_0_answer,q4_0_exact,q4_0_contains,kv_mib,peak_mib,prefill_seconds
+3,64,1,57265642f1498d1400e8dc69,32768,0.5,e44cd2b062a22685907473365b2924d3bd9a2f545f307c1764f10ab72c3a2e9d,"[""Russia"", ""Russia"", ""Russia""]",Russia,True,True,1.0,1,Russia,True,True,800.5,4563,35.5
+3,64,2,572879574b864d1900164a16,32768,0.9,09e7b4453da11e6a5a19b75df6927dc827110399e9a94c8bdc23beaa17193875,"[""Taoism"", ""Taoism"", ""Taoism""]",Taoism.,True,True,1.0,1,Taoism,True,True,800.8,4563,73.3

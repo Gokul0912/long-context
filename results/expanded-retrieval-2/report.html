@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Long-context retrieval report</title>
+<style>
+.viz-root { color-scheme: light; --surface-1: #ffffff; --page: #f9f9f9; --text-primary: #191919;
+  --text-secondary: #666666; --grid: #e7e7e7; --axis: #c2c2c2; --border: rgba(11,11,11,.10);
+  --series-1: #257de0; --series-2: #f47230; }
+@media (prefers-color-scheme: dark) { :root:where(:not([data-theme="light"])) .viz-root {
+  color-scheme: dark; --surface-1: #191919; --page: #0b0b0b; --text-primary: #efefef;
+  --text-secondary: #9c9c9c; --grid: #303030; --axis: #474747; --border: rgba(255,255,255,.10);
+  --series-1: #338ced; --series-2: #e76624; } }
+:root[data-theme="dark"] .viz-root { color-scheme: dark; --surface-1: #191919; --page: #0b0b0b;
+  --text-primary: #efefef; --text-secondary: #9c9c9c; --grid: #303030; --axis: #474747;
+  --border: rgba(255,255,255,.10); --series-1: #338ced; --series-2: #e76624; }
+body { margin: 0; }
+.viz-root { background: var(--page); color: var(--text-primary); min-height: 100vh;
+  font: 14px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; padding: 24px; box-sizing: border-box; }
+main { max-width: 1040px; margin: 0 auto; }
+h1 { font-size: 22px; margin: 0 0 4px; } h2 { font-size: 16px; margin: 32px 0 8px; }
+.sub, .note { color: var(--text-secondary); } .note { font-size: 12px; }
+.card { background: var(--surface-1); border: 1px solid var(--border); border-radius: 8px; padding: 16px; }
+.controls { display: flex; gap: 16px; align-items: center; flex-wrap: wrap; margin-bottom: 8px; }
+.controls button { font: inherit; color: var(--text-primary); background: transparent;
+  border: 1px solid var(--border); border-radius: 6px; padding: 4px 10px; cursor: pointer; }
+.controls button[aria-pressed="true"] { background: var(--text-primary); color: var(--surface-1); }
+.legend { display: flex; gap: 16px; color: var(--text-secondary); margin-left: auto; }
+.legend span::before { content: ""; display: inline-block; width: 10px; height: 10px;
+  border-radius: 50%; margin-right: 6px; background: var(--c); vertical-align: -1px; }
+svg { width: 100%; height: auto; display: block; overflow: visible; }
+.tick { fill: var(--text-secondary); font-size: 12px; font-variant-numeric: tabular-nums; }
+.label { fill: var(--text-primary); font-size: 12px; }
+#tip { position: fixed; pointer-events: none; background: var(--surface-1); color: var(--text-primary);
+  border: 1px solid var(--border); border-radius: 6px; padding: 6px 8px; font-size: 12px;
+  box-shadow: 0 2px 8px rgba(0,0,0,.15); display: none; white-space: nowrap; }
+.scroll { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: 13px; font-variant-numeric: tabular-nums; }
+th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--border); vertical-align: top; }
+th { color: var(--text-secondary); font-weight: 600; }
+ul { padding-left: 20px; } li { margin: 4px 0; }
+</style></head>
+<body><div class="viz-root"><main>
+<h1>Long-context retrieval report</h1>
+<div class="sub">Qwen3.5-9B IQ2_XXS · one SQuAD question per prompt · source: results\expanded-smoke-2048, results\expanded-retrieval-2</div>
+
+<h2>Findings</h2>
+<ul><li>q8_0 at 118,528 tokens is partial: the run stopped after 34 of 48 questions. Its scores cover only those, and each comparison with it uses only the questions both groups answered.</li><li>At 2K, q8_0 and f16 gave identical answers on 48 of 48 questions. Exact match: 38 vs 38 (McNemar p = 1.000).</li><li>At 32K, q8_0 and f16 gave identical answers on 47 of 48 questions. Exact match: 36 vs 37 (McNemar p = 1.000).</li><li>At 64K, q8_0 and f16 gave identical answers on 46 of 48 questions. Exact match: 36 vs 36 (McNemar p = 1.000).</li><li>f16, 2K → 32K: exact match 38 → 36 of 48 (-2; p = 0.625, not distinguishable from noise at this sample size).</li><li>f16, 2K → 64K: exact match 38 → 36 of 48 (-2; p = 0.688, not distinguishable from noise at this sample size).</li><li>q8_0, 2K → 32K: exact match 38 → 37 of 48 (-1; p = 1.000, not distinguishable from noise at this sample size).</li><li>q8_0, 2K → 64K: exact match 38 → 36 of 48 (-2; p = 0.688, not distinguishable from noise at this sample size).</li><li>q8_0, 2K → 118,528: exact match 27 → 23 of 34 (-4; p = 0.125, not distinguishable from noise at this sample size).</li><li>At 118,528, a gold answer string also appears in the distractor text for 13 of 34 questions. This is a plain word match, so common answers like numbers count. The distractors-only control shows whether it matters.</li></ul>
+<p class="note">Ranges are 95% intervals: Wilson for match rates, bootstrap for mean F1.
+p-values are exact two-sided McNemar tests on paired questions, not adjusted for multiple comparisons.</p>
+
+<h2>Accuracy by context length</h2>
+<div class="card">
+  <div class="controls" role="group" aria-label="Metric">
+    <button data-metric="exact" aria-pressed="true">Exact match</button>
+    <button data-metric="contains" aria-pressed="false">Contains</button>
+    <button data-metric="f1" aria-pressed="false">Mean F1</button>
+    <div class="legend"><span style="--c: var(--series-1)">f16 KV</span><span style="--c: var(--series-2)">q8_0 KV</span></div>
+  </div>
+  <svg id="chart" viewBox="0 0 720 340" role="img" aria-label="Accuracy by context length for each KV cache format"></svg>
+  <p class="note">Bars show the 95% interval. All evidence positions are pooled. A hollow marker is a partial group that answered only some of the questions. When a control run is included, the dashed line is the score with no passage at all. The tables below have the exact values.</p>
+</div>
+<div id="tip"></div>
+
+<h2>Scores</h2><div class="card scroll"><table><thead><tr><th>KV</th><th>Length</th><th>Evidence</th><th>Exact (95% CI)</th><th>Contains (95% CI)</th><th>Mean F1 (95% CI)</th><th>Median prefill s</th></tr></thead><tbody><tr><td>f16</td><td>2K</td><td>start</td><td>12/16 = 75% (50%–90%)</td><td>14/16 = 88% (64%–96%)</td><td>0.86 (0.68–1.00)</td><td>1.27</td></tr><tr><td>f16</td><td>2K</td><td>middle</td><td>12/16 = 75% (50%–90%)</td><td>14/16 = 88% (64%–96%)</td><td>0.86 (0.71–0.97)</td><td>1.26</td></tr><tr><td>f16</td><td>2K</td><td>end</td><td>14/16 = 88% (64%–96%)</td><td>15/16 = 94% (72%–99%)</td><td>0.92 (0.77–1.00)</td><td>1.27</td></tr><tr><td>f16</td><td>2K</td><td>all</td><td>38/48 = 79% (66%–88%)</td><td>43/48 = 90% (78%–95%)</td><td>0.88 (0.80–0.95)</td><td>1.26</td></tr><tr><td>q8_0</td><td>2K</td><td>start</td><td>12/16 = 75% (50%–90%)</td><td>14/16 = 88% (64%–96%)</td><td>0.86 (0.68–1.00)</td><td>1.27</td></tr><tr><td>q8_0</td><td>2K</td><td>middle</td><td>12/16 = 75% (50%–90%)</td><td>14/16 = 88% (64%–96%)</td><td>0.86 (0.71–0.97)</td><td>1.26</td></tr><tr><td>q8_0</td><td>2K</td><td>end</td><td>14/16 = 88% (64%–96%)</td><td>15/16 = 94% (72%–99%)</td><td>0.92 (0.77–1.00)</td><td>1.27</td></tr><tr><td>q8_0</td><td>2K</td><td>all</td><td>38/48 = 79% (66%–88%)</td><td>43/48 = 90% (78%–95%)</td><td>0.88 (0.80–0.95)</td><td>1.27</td></tr><tr><td>f16</td><td>32K</td><td>start</td><td>13/16 = 81% (57%–93%)</td><td>14/16 = 88% (64%–96%)</td><td>0.87 (0.69–1.00)</td><td>22.63</td></tr><tr><td>f16</td><td>32K</td><td>middle</td><td>11/16 = 69% (44%–86%)</td><td>13/16 = 81% (57%–93%)</td><td>0.81 (0.63–0.97)</td><td>22.63</td></tr><tr><td>f16</td><td>32K</td><td>end</td><td>12/16 = 75% (50%–90%)</td><td>13/16 = 81% (57%–93%)</td><td>0.82 (0.65–0.98)</td><td>22.63</td></tr><tr><td>f16</td><td>32K</td><td>all</td><td>36/48 = 75% (61%–85%)</td><td>40/48 = 83% (70%–91%)</td><td>0.84 (0.74–0.93)</td><td>22.63</td></tr><tr><td>q8_0</td><td>32K</td><td>start</td><td>13/16 = 81% (57%–93%)</td><td>14/16 = 88% (64%–96%)</td><td>0.87 (0.69–1.00)</td><td>23.05</td></tr><tr><td>q8_0</td><td>32K</td><td>middle</td><td>11/16 = 69% (44%–86%)</td><td>13/16 = 81% (57%–93%)</td><td>0.81 (0.63–0.97)</td><td>23.09</td></tr><tr><td>q8_0</td><td>32K</td><td>end</td><td>13/16 = 81% (57%–93%)</td><td>14/16 = 88% (64%–96%)</td><td>0.89 (0.74–1.00)</td><td>23.09</td></tr><tr><td>q8_0</td><td>32K</td><td>all</td><td>37/48 = 77% (63%–87%)</td><td>41/48 = 85% (73%–93%)</td><td>0.86 (0.77–0.94)</td><td>23.08</td></tr><tr><td>f16</td><td>64K</td><td>start</td><td>14/16 = 88% (64%–96%)</td><td>15/16 = 94% (72%–99%)</td><td>0.96 (0.88–1.00)</td><td>61.85</td></tr><tr><td>f16</td><td>64K</td><td>middle</td><td>10/16 = 62% (39%–82%)</td><td>15/16 = 94% (72%–99%)</td><td>0.76 (0.58–0.92)</td><td>61.75</td></tr><tr><td>f16</td><td>64K</td><td>end</td><td>12/16 = 75% (50%–90%)</td><td>14/16 = 88% (64%–96%)</td><td>0.86 (0.71–0.98)</td><td>61.86</td></tr><tr><td>f16</td><td>64K</td><td>all</td><td>36/48 = 75% (61%–85%)</td><td>44/48 = 92% (80%–97%)</td><td>0.86 (0.78–0.94)</td><td>61.82</td></tr><tr><td>q8_0</td><td>64K</td><td>start</td><td>14/16 = 88% (64%–96%)</td><td>15/16 = 94% (72%–99%)</td><td>0.96 (0.88–1.00)</td><td>54.44</td></tr><tr><td>q8_0</td><td>64K</td><td>middle</td><td>10/16 = 62% (39%–82%)</td><td>15/16 = 94% (72%–99%)</td><td>0.80 (0.65–0.93)</td><td>54.49</td></tr><tr><td>q8_0</td><td>64K</td><td>end</td><td>12/16 = 75% (50%–90%)</td><td>14/16 = 88% (64%–96%)</td><td>0.86 (0.71–0.98)</td><td>53.71</td></tr><tr><td>q8_0</td><td>64K</td><td>all</td><td>36/48 = 75% (61%–85%)</td><td>44/48 = 92% (80%–97%)</td><td>0.87 (0.80–0.94)</td><td>54.11</td></tr><tr><td>q8_0</td><td>118,528 (partial 34/48)</td><td>start</td><td>9/12 = 75% (47%–91%)</td><td>11/12 = 92% (65%–99%)</td><td>0.89 (0.73–1.00)</td><td>150.69</td></tr><tr><td>q8_0</td><td>118,528 (partial 34/48)</td><td>middle</td><td>6/11 = 55% (28%–79%)</td><td>10/11 = 91% (62%–98%)</td><td>0.77 (0.58–0.93)</td><td>130.52</td></tr><tr><td>q8_0</td><td>118,528 (partial 34/48)</td><td>end</td><td>8/11 = 73% (43%–90%)</td><td>9/11 = 82% (52%–95%)</td><td>0.85 (0.67–1.00)</td><td>134.4</td></tr><tr><td>q8_0</td><td>118,528 (partial 34/48)</td><td>all</td><td>23/34 = 68% (51%–81%)</td><td>30/34 = 88% (73%–95%)</td><td>0.84 (0.73–0.93)</td><td>134.4</td></tr></tbody></table></div>
+<h2>Paired comparisons</h2><div class="card scroll"><table><thead><tr><th>Comparison</th><th>First</th><th>Second</th><th>Questions</th><th>Identical answers</th><th>Exact first / second</th><th>Only first / only second right</th><th>Exact p</th><th>Contains first / second</th><th>Contains p</th><th>F1 change</th></tr></thead><tbody><tr><td>kv format</td><td>f16 2048</td><td>q8_0 2048</td><td>48</td><td>48</td><td>38 / 38</td><td>0 / 0</td><td>1.0</td><td>43 / 43</td><td>1.0</td><td>+0.000</td></tr><tr><td>kv format</td><td>f16 32768</td><td>q8_0 32768</td><td>48</td><td>47</td><td>36 / 37</td><td>0 / 1</td><td>1.0</td><td>40 / 41</td><td>1.0</td><td>+0.021</td></tr><tr><td>kv format</td><td>f16 65536</td><td>q8_0 65536</td><td>48</td><td>46</td><td>36 / 36</td><td>0 / 0</td><td>1.0</td><td>44 / 44</td><td>1.0</td><td>+0.012</td></tr><tr><td>context length</td><td>f16 2048</td><td>f16 32768</td><td>48</td><td>37</td><td>38 / 36</td><td>3 / 1</td><td>0.625</td><td>43 / 40</td><td>0.25</td><td>-0.043</td></tr><tr><td>context length</td><td>f16 2048</td><td>f16 65536</td><td>48</td><td>31</td><td>38 / 36</td><td>4 / 2</td><td>0.6875</td><td>43 / 44</td><td>1.0</td><td>-0.019</td></tr><tr><td>context length</td><td>q8_0 2048</td><td>q8_0 32768</td><td>48</td><td>38</td><td>38 / 37</td><td>2 / 1</td><td>1.0</td><td>43 / 41</td><td>0.5</td><td>-0.023</td></tr><tr><td>context length</td><td>q8_0 2048</td><td>q8_0 65536</td><td>48</td><td>31</td><td>38 / 36</td><td>4 / 2</td><td>0.6875</td><td>43 / 44</td><td>1.0</td><td>-0.006</td></tr><tr><td>context length</td><td>q8_0 2048</td><td>q8_0 118528</td><td>34</td><td>23</td><td>27 / 23</td><td>4 / 0</td><td>0.125</td><td>30 / 30</td><td>1.0</td><td>-0.043</td></tr></tbody></table></div>
+
+<h2>Answers that missed (not even contained)</h2><div class="card scroll"><table><thead><tr><th>KV</th><th>Length</th><th>Evidence</th><th>Question</th><th>Gold</th><th>Answer</th></tr></thead><tbody><tr><td>f16</td><td>2K</td><td>middle</td><td>Who is the executive power?</td><td>exercised by the government, government</td><td>The President</td></tr><tr><td>f16</td><td>2K</td><td>middle</td><td>Which reason is given sometimes to plead not guilty involving these matters?</td><td>Guilt implies wrong-doing, guilty of doing no wrong</td><td>I feel I have done no wrong</td></tr><tr><td>f16</td><td>2K</td><td>end</td><td>By which year did full sized American cars shrink to be smaller?</td><td>1979</td><td>1977</td></tr><tr><td>f16</td><td>2K</td><td>start</td><td>What year did Thompsons indicate Mt Kenya?</td><td>1862</td><td>1882</td></tr><tr><td>f16</td><td>2K</td><td>start</td><td>What is the chloroplast of Dinophysis?</td><td>a phycobilin-containing chloroplast, phycobilin-containing chloroplast</td><td>kleptoplast</td></tr><tr><td>q8_0</td><td>2K</td><td>middle</td><td>Who is the executive power?</td><td>exercised by the government, government</td><td>The President</td></tr><tr><td>q8_0</td><td>2K</td><td>middle</td><td>Which reason is given sometimes to plead not guilty involving these matters?</td><td>Guilt implies wrong-doing, guilty of doing no wrong</td><td>I feel I have done no wrong</td></tr><tr><td>q8_0</td><td>2K</td><td>end</td><td>By which year did full sized American cars shrink to be smaller?</td><td>1979</td><td>1977</td></tr><tr><td>q8_0</td><td>2K</td><td>start</td><td>What year did Thompsons indicate Mt Kenya?</td><td>1862</td><td>1882</td></tr><tr><td>q8_0</td><td>2K</td><td>start</td><td>What is the chloroplast of Dinophysis?</td><td>a phycobilin-containing chloroplast, phycobilin-containing chloroplast</td><td>kleptoplast</td></tr><tr><td>f16</td><td>32K</td><td>end</td><td>What process down the line does rubisco&#x27;s flaw interfere with?</td><td>the Calvin cycle, Calvin cycle</td><td>photosynthesis</td></tr><tr><td>f16</td><td>32K</td><td>middle</td><td>Who is the executive power?</td><td>exercised by the government, government</td><td>The President</td></tr><tr><td>f16</td><td>32K</td><td>end</td><td>When did ABC first start?</td><td>October 12, 1943</td><td>1943</td></tr><tr><td>f16</td><td>32K</td><td>middle</td><td>Which reason is given sometimes to plead not guilty involving these matters?</td><td>Guilt implies wrong-doing, guilty of doing no wrong</td><td>plead for the beauty that surrounds us</td></tr><tr><td>f16</td><td>32K</td><td>end</td><td>By which year did full sized American cars shrink to be smaller?</td><td>1979</td><td>1977</td></tr><tr><td>f16</td><td>32K</td><td>start</td><td>What year did Thompsons indicate Mt Kenya?</td><td>1862</td><td>1882</td></tr><tr><td>f16</td><td>32K</td><td>middle</td><td>Who owns more wealth than the bottom 90 percent of people in the U.S.?</td><td>richest 1 percent</td><td>The top 1 percent</td></tr><tr><td>f16</td><td>32K</td><td>start</td><td>What is the chloroplast of Dinophysis?</td><td>a phycobilin-containing chloroplast, phycobilin-containing chloroplast</td><td>chloroplasts wear out</td></tr><tr><td>q8_0</td><td>32K</td><td>middle</td><td>Who is the executive power?</td><td>exercised by the government, government</td><td>The President</td></tr><tr><td>q8_0</td><td>32K</td><td>end</td><td>When did ABC first start?</td><td>October 12, 1943</td><td>1943</td></tr><tr><td>q8_0</td><td>32K</td><td>middle</td><td>Which reason is given sometimes to plead not guilty involving these matters?</td><td>Guilt implies wrong-doing, guilty of doing no wrong</td><td>plead for the beauty that surrounds us</td></tr><tr><td>q8_0</td><td>32K</td><td>end</td><td>By which year did full sized American cars shrink to be smaller?</td><td>1979</td><td>1977</td></tr><tr><td>q8_0</td><td>32K</td><td>start</td><td>What year did Thompsons indicate Mt Kenya?</td><td>1862</td><td>1882</td></tr><tr><td>q8_0</td><td>32K</td><td>middle</td><td>Who owns more wealth than the bottom 90 percent of people in the U.S.?</td><td>richest 1 percent</td><td>The top 1 percent</td></tr><tr><td>q8_0</td><td>32K</td><td>start</td><td>What is the chloroplast of Dinophysis?</td><td>a phycobilin-containing chloroplast, phycobilin-containing chloroplast</td><td>chloroplasts wear out</td></tr><tr><td>f16</td><td>64K</td><td>end</td><td>What process down the line does rubisco&#x27;s flaw interfere with?</td><td>the Calvin cycle, Calvin cycle</td><td>Photosynthesis</td></tr><tr><td>f16</td><td>64K</td><td>end</td><td>When did ABC first start?</td><td>October 12, 1943</td><td>1943</td></tr><tr><td>f16</td><td>64K</td><td>middle</td><td>Which reason is given sometimes to plead not guilty involving these matters?</td><td>Guilt implies wrong-doing, guilty of doing no wrong</td><td>It is a compromise between the two.</td></tr><tr><td>f16</td><td>64K</td><td>start</td><td>What is the chloroplast of Dinophysis?</td><td>a phycobilin-containing chloroplast, phycobilin-containing chloroplast</td><td>cryptophyte chloroplast</td></tr><tr><td>q8_0</td><td>64K</td><td>end</td><td>What process down the line does rubisco&#x27;s flaw interfere with?</td><td>the Calvin cycle, Calvin cycle</td><td>photosynthesis</td></tr><tr><td>q8_0</td><td>64K</td><td>end</td><td>When did ABC first start?</td><td>October 12, 1943</td><td>1943</td></tr><tr><td>q8_0</td><td>64K</td><td>middle</td><td>Which reason is given sometimes to plead not guilty involving these matters?</td><td>Guilt implies wrong-doing, guilty of doing no wrong</td><td>It is a compromise between the two.</td></tr><tr><td>q8_0</td><td>64K</td><td>start</td><td>What is the chloroplast of Dinophysis?</td><td>a phycobilin-containing chloroplast, phycobilin-containing chloroplast</td><td>cryptophyte chloroplast</td></tr><tr><td>q8_0</td><td>118,528</td><td>end</td><td>What process down the line does rubisco&#x27;s flaw interfere with?</td><td>the Calvin cycle, Calvin cycle</td><td>Photosynthesis</td></tr><tr><td>q8_0</td><td>118,528</td><td>middle</td><td>Which reason is given sometimes to plead not guilty involving these matters?</td><td>Guilt implies wrong-doing, guilty of doing no wrong</td><td>pleads not guilty to avoid admitting wrongdoing</td></tr><tr><td>q8_0</td><td>118,528</td><td>end</td><td>Besides ABC News, what other division was Roone Arledge president of?</td><td>ABC Sports</td><td>Sports</td></tr><tr><td>q8_0</td><td>118,528</td><td>start</td><td>What year did Thompsons indicate Mt Kenya?</td><td>1862</td><td>1882</td></tr></tbody></table></div>
+</main></div>
+<script>
+const DATA = [{"kv": "f16", "context": 2048, "n": 48, "partial": "", "exact": [0.7917, 0.6574, 0.8827, 38], "contains": [0.8958, 0.7783, 0.9547, 43], "f1": [0.8798, 0.7959, 0.9537, null]}, {"kv": "q8_0", "context": 2048, "n": 48, "partial": "", "exact": [0.7917, 0.6574, 0.8827, 38], "contains": [0.8958, 0.7783, 0.9547, 43], "f1": [0.8798, 0.7959, 0.9537, null]}, {"kv": "f16", "context": 32768, "n": 48, "partial": "", "exact": [0.75, 0.6122, 0.8508, 36], "contains": [0.8333, 0.7042, 0.913, 40], "f1": [0.8363, 0.7354, 0.9266, null]}, {"kv": "q8_0", "context": 32768, "n": 48, "partial": "", "exact": [0.7708, 0.6346, 0.8669, 37], "contains": [0.8542, 0.7283, 0.9275, 41], "f1": [0.8571, 0.7667, 0.9385, null]}, {"kv": "f16", "context": 65536, "n": 48, "partial": "", "exact": [0.75, 0.6122, 0.8508, 36], "contains": [0.9167, 0.8045, 0.9671, 44], "f1": [0.8612, 0.7774, 0.936, null]}, {"kv": "q8_0", "context": 65536, "n": 48, "partial": "", "exact": [0.75, 0.6122, 0.8508, 36], "contains": [0.9167, 0.8045, 0.9671, 44], "f1": [0.8734, 0.7976, 0.9406, null]}, {"kv": "q8_0", "context": 118528, "n": 34, "partial": "34/48", "exact": [0.6765, 0.5084, 0.8087, 23], "contains": [0.8824, 0.7338, 0.9533, 30], "f1": [0.8393, 0.7319, 0.9255, null]}];
+const REFERENCE = null;
+const SERIES = [["f16", "--series-1"], ["q8_0", "--series-2"]];
+const svg = document.getElementById("chart"), tip = document.getElementById("tip");
+const W = 720, H = 340, M = {l: 48, r: 72, t: 12, b: 36};
+const lengths = [...new Set(DATA.map(d => d.context))].sort((a, b) => a - b);
+const x = c => M.l + (lengths.length === 1 ? (W - M.l - M.r) / 2 :
+  lengths.indexOf(c) * (W - M.l - M.r) / (lengths.length - 1));
+const y = v => M.t + (1 - v) * (H - M.t - M.b);
+const k = c => c % 1024 ? c.toLocaleString("en-US") : c / 1024 + "K";
+const fmt = (m, v) => m === "f1" ? v.toFixed(2) : Math.round(v * 100) + "%";
+const NS = "http://www.w3.org/2000/svg";
+function el(name, attrs, parent) {
+  const e = document.createElementNS(NS, name);
+  for (const [a, v] of Object.entries(attrs)) e.setAttribute(a, v);
+  (parent || svg).appendChild(e); return e;
+}
+function draw(metric) {
+  svg.replaceChildren();
+  for (const v of [0, .25, .5, .75, 1]) {
+    el("line", {x1: M.l, x2: W - M.r, y1: y(v), y2: y(v), stroke: v ? "var(--grid)" : "var(--axis)", "stroke-width": 1});
+    el("text", {x: M.l - 8, y: y(v) + 4, "text-anchor": "end", class: "tick"}).textContent = fmt(metric, v);
+  }
+  if (REFERENCE) {
+    el("line", {x1: M.l, x2: W - M.r, y1: y(REFERENCE[metric]), y2: y(REFERENCE[metric]),
+      stroke: "var(--text-secondary)", "stroke-width": 1.5, "stroke-dasharray": "4 4"});
+    el("text", {x: M.l + 6, y: y(REFERENCE[metric]) - 6, class: "tick"}).textContent =
+      "No passage at all: " + fmt(metric, REFERENCE[metric]);
+  }
+  for (const c of lengths) el("text", {x: x(c), y: H - M.b + 20, "text-anchor": "middle", class: "tick"}).textContent = k(c) + " tokens";
+  SERIES.forEach(([kv, color], i) => {
+    const pts = DATA.filter(d => d.kv === kv).sort((a, b) => a.context - b.context);
+    if (!pts.length) return;
+    const dx = (i - .5) * 10, px = d => x(d.context) + dx;
+    el("path", {d: pts.map((d, j) => (j ? "L" : "M") + px(d) + "," + y(d[metric][0])).join(""),
+      fill: "none", stroke: `var(${color})`, "stroke-width": 2, "stroke-linejoin": "round"});
+    for (const d of pts) {
+      const [v, lo, hi, hits] = d[metric];
+      el("line", {x1: px(d), x2: px(d), y1: y(lo), y2: y(hi), stroke: `var(${color})`, "stroke-width": 2, "stroke-linecap": "round", opacity: .55});
+      // A partial group is drawn hollow: same hue, open marker.
+      if (d.partial) el("circle", {cx: px(d), cy: y(v), r: 5, fill: "var(--surface-1)", stroke: `var(${color})`, "stroke-width": 2});
+      else el("circle", {cx: px(d), cy: y(v), r: 5, fill: `var(${color})`, stroke: "var(--surface-1)", "stroke-width": 2});
+      const hit = el("circle", {cx: px(d), cy: y(v), r: 14, fill: "transparent", tabindex: 0});
+      const text = `${kv} KV · ${k(d.context)} tokens${d.partial ? " · partial, " + d.partial + " questions" : ""}<br>${metric === "f1" ? "Mean F1 " + v.toFixed(2) :
+        `${hits}/${d.n} = ${fmt(metric, v)}`}<br>95% interval ${fmt(metric, lo)}–${fmt(metric, hi)}`;
+      const show = e => { tip.innerHTML = text; tip.style.display = "block";
+        const r = hit.getBoundingClientRect(), cx = e.clientX ?? r.x + r.width / 2;
+        const left = cx + 14 + tip.offsetWidth > innerWidth - 8 ? cx - 14 - tip.offsetWidth : cx + 14;
+        tip.style.left = left + "px";
+        tip.style.top = (e.clientY ?? r.y) - 10 + "px"; };
+      hit.addEventListener("mousemove", show); hit.addEventListener("focus", show);
+      hit.addEventListener("mouseleave", () => tip.style.display = "none");
+      hit.addEventListener("blur", () => tip.style.display = "none");
+    }
+    const last = pts[pts.length - 1];
+    // A line that ends before the last length would collide with the other line there,
+    // so its label sits above its last point instead of to the right.
+    const atEnd = last.context === lengths[lengths.length - 1];
+    el("text", atEnd ? {x: px(last) + 12, y: y(last[metric][0]) + 4, class: "label"}
+      : {x: px(last) - 8, y: y(last[metric][1]) - 8, "text-anchor": "end", class: "label"}).textContent = kv;
+  });
+}
+document.querySelectorAll("[data-metric]").forEach(b => b.addEventListener("click", () => {
+  document.querySelectorAll("[data-metric]").forEach(o => o.setAttribute("aria-pressed", o === b));
+  draw(b.dataset.metric);
+}));
+draw("exact");
+</script></body></html>
